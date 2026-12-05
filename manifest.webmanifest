@@ -1,0 +1,38 @@
+{
+  "id": "./",
+  "name": "مجيب",
+  "short_name": "مجيب",
+  "description": "أدعيتك وكتب الدعاء وخريطة تفاعلية، حتى دون إنترنت.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./مجيب.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0a1915",
+  "theme_color": "#0a3832",
+  "categories": [
+    "lifestyle",
+    "books",
+    "education"
+  ],
+  "icons": [
+    {
+      "src": "./assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./assets/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

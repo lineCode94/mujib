@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="مجيب">
+ <defs><linearGradient id="emerald" x2="1" y2="1"><stop stop-color="#174e40"/><stop offset="1" stop-color="#071c16"/></linearGradient><linearGradient id="gold" x2=".8" y2="1"><stop stop-color="#f1ddb0"/><stop offset="1" stop-color="#b78b45"/></linearGradient></defs>
+ <rect width="512" height="512" rx="112" fill="url(#emerald)"/>
+ <rect x="30" y="30" width="452" height="452" rx="88" fill="none" stroke="#c5a363" stroke-opacity=".3" stroke-width="2"/>
+ <path d="M151 350V244c0-63 52-100 105-139 53 39 105 76 105 139v106" fill="none" stroke="url(#gold)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+ <path d="M202 275c0-28 24-48 54-48s54 20 54 48-24 47-54 47c-19 0-35-8-45-20m45 20v52" fill="none" stroke="url(#gold)" stroke-width="17" stroke-linecap="round"/>
+ <path d="M177 390h158" fill="none" stroke="url(#gold)" stroke-width="5" stroke-linecap="round"/>
+ <circle cx="256" cy="181" r="7" fill="#e8d099"/>
+</svg>
