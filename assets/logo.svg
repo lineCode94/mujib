@@ -3,7 +3,6 @@
  <rect width="512" height="512" rx="112" fill="url(#emerald)"/>
  <rect x="30" y="30" width="452" height="452" rx="88" fill="none" stroke="#c5a363" stroke-opacity=".3" stroke-width="2"/>
  <path d="M151 350V244c0-63 52-100 105-139 53 39 105 76 105 139v106" fill="none" stroke="url(#gold)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
- <path d="M202 275c0-28 24-48 54-48s54 20 54 48-24 47-54 47c-19 0-35-8-45-20m45 20v52" fill="none" stroke="url(#gold)" stroke-width="17" stroke-linecap="round"/>
+ <path d="M23.76-31.92Q24.24-40.56 25.92-48.12Q27.60-55.68 30.72-62.16Q53.28-107.76 93.12-53.52Q96-48.96 95.52-45.60Q93.84-35.28 92.76-29.40Q91.68-23.52 90.96-22.08Q88.80-16.08 82.80-17.28Q46.80-25.92 25.92-2.88Q30 13.20 33.60 27.96Q37.20 42.72 40.08 56.64Q45.36 82.32 47.04 98.04Q48.72 113.76 47.04 119.76Q45.36 125.28 41.76 126Q36.48 126.72 35.52 116.64Q34.56 105.84 32.16 92.88Q29.76 79.92 25.68 64.80Q11.28 10.08 13.44-6.96Q15.60-23.76 23.76-31.92M37.44-39.12Q41.76-41.04 47.04-42.36Q52.32-43.68 58.32-44.40Q49.44-51.84 45.12-50.40Q38.64-48.48 37.44-39.12" transform="translate(210.582 272.984) scale(0.83314)" fill="url(#gold)"/>
  <path d="M177 390h158" fill="none" stroke="url(#gold)" stroke-width="5" stroke-linecap="round"/>
- <circle cx="256" cy="181" r="7" fill="#e8d099"/>
 </svg>
