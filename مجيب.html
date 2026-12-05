@@ -358,6 +358,16 @@ body[data-map-view] #t3{height:100%;max-width:1100px}
 @keyframes appLoading{from{transform:translateX(-100%)}to{transform:translateX(350%)}}
 @media(prefers-reduced-motion:reduce){.app-splash,.app-splash-logo{transition:none;animation:none}.app-loading-line:after{animation:none;width:100%}}
 @media(display-mode:standalone){body{overscroll-behavior-y:none}}
+.app-install-nudge{position:fixed;left:12px;right:12px;bottom:calc(92px + env(safe-area-inset-bottom,0px));z-index:40;display:flex;align-items:center;gap:10px;padding:17px 12px 15px;background:var(--card);color:var(--ink);border:1px solid color-mix(in srgb,var(--gold) 55%,var(--line));border-radius:20px;box-shadow:0 12px 40px #0004;font-family:'IBM Plex Sans Arabic',sans-serif;animation:appNudgeIn .3s ease-out}
+.app-install-nudge[hidden]{display:none}
+.app-nudge-icon{width:42px;height:42px;flex:none;display:inline-flex}.app-nudge-icon svg{width:100%;height:100%;stroke:none}
+.app-nudge-copy{flex:1;min-width:0}.app-nudge-copy strong{font-size:13px;line-height:1.7;display:block}.app-nudge-copy p{font-size:10px;line-height:1.8;color:var(--mute);margin:2px 0 0}
+.app-nudge-copy .app-nudge-help{font-size:11px;color:var(--ink);padding-top:5px}
+.app-nudge-install{flex:none;background:var(--pri);color:var(--pri-ink);font-size:12px;font-weight:700;padding:10px 12px;border-radius:12px;min-height:42px}
+.app-nudge-close{position:absolute;left:6px;top:0;width:25px;height:25px;font-size:20px;line-height:1;color:var(--mute);border-radius:50%}
+@keyframes appNudgeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media(min-width:700px),(display-mode:standalone){.app-install-nudge{display:none}}
+@media(prefers-reduced-motion:reduce){.app-install-nudge{animation:none}}
 
 /* pwa-style-end */
 /* fonts-style-start */
@@ -716,12 +726,36 @@ const h={duas:0,book:1,munajat:2,how:3}[location.hash.slice(1)];if(h)show(h);
  let installPrompt=null,registration=null;
  const isLocal=location.protocol==='file:';
  let offlineReady=false,offlineError=false;
+ let installNudge=null;
+ const mobileScreen=matchMedia('(max-width:699px)');
+ const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1);
+ async function requestInstall(message){
+  if(installPrompt){
+   const prompt=installPrompt;await prompt.prompt();const choice=await prompt.userChoice;installPrompt=null;
+   if(choice.outcome==='accepted')ls.set('mj:install-nudge-dismissed',Date.now());
+   status();
+  }else message(ios?'افتح الرابط في Safari، واضغط مشاركة، ثم «إضافة إلى الشاشة الرئيسية».':'من قائمة المتصفح ⋮ اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».');
+ }
+ function refreshInstallNudge(){
+  const dismissed=Number(ls.get('mj:install-nudge-dismissed',0))||0;
+  const show=mobileScreen.matches&&!isLocal&&offlineReady&&!matchMedia('(display-mode: standalone)').matches&&!navigator.standalone&&Date.now()-dismissed>7*24*60*60*1000;
+  if(!show){if(installNudge)installNudge.hidden=true;return;}
+  if(!installNudge){
+   installNudge=document.createElement('aside');installNudge.className='app-install-nudge';installNudge.setAttribute('aria-label','تثبيت مجيب على الموبايل');
+   installNudge.innerHTML=`<button class="app-nudge-close" aria-label="إغلاق رسالة التثبيت">×</button><span class="app-nudge-icon">${document.querySelector('.app-brand-mark').innerHTML}</span><div class="app-nudge-copy"><strong>خلّي مجيب على موبايلك</strong><p>افتحه بسرعة واقرأ دون إنترنت</p><p class="app-nudge-help" role="status" hidden></p></div><button class="app-nudge-install">تثبيت مجيب</button>`;
+   installNudge.querySelector('.app-nudge-close').onclick=()=>{ls.set('mj:install-nudge-dismissed',Date.now());installNudge.hidden=true};
+   installNudge.querySelector('.app-nudge-install').onclick=()=>requestInstall(text=>{const help=installNudge.querySelector('.app-nudge-help');help.hidden=false;help.textContent=text});
+   document.body.append(installNudge);
+  }
+  installNudge.hidden=false;
+ }
  function status(){
   document.querySelectorAll('.app-offline-status').forEach(e=>{
    e.textContent=isLocal?'نسخة محلية · للتثبيت على الموبايل افتح رابط التطبيق':offlineError?'تعذّر تجهيز الأوفلاين؛ أعد المحاولة عند توفر الإنترنت':offlineReady?'جاهز للعمل دون إنترنت':navigator.onLine?'جارٍ تجهيز التطبيق للعمل دون إنترنت…':'اتصل بالإنترنت مرة واحدة لتجهيز الأوفلاين';
   });
   document.querySelectorAll('[data-app="install"]').forEach(e=>{e.hidden=isLocal||matchMedia('(display-mode: standalone)').matches||navigator.standalone});
   document.querySelectorAll('[data-app="update"]').forEach(e=>e.hidden=!registration?.waiting);
+  refreshInstallNudge();
  }
  window.renderAppPanel=()=>{
   const panel=document.createElement('section');panel.className='app-panel';
@@ -754,14 +788,12 @@ const h={duas:0,book:1,munajat:2,how:3}[location.hash.slice(1)];if(h)show(h);
    }catch(e){message(e instanceof SyntaxError?'ملف النسخة الاحتياطية غير صالح.':e.name==='QuotaExceededError'||e.name==='SecurityError'?'تعذّر الحفظ في هذا المتصفح. لم يتم استبدال أدعيتك.':e.message)}
    input.value='';
   };
-  panel.querySelector('[data-app="install"]').onclick=async()=>{
-   if(installPrompt){await installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;status()}
-   else message(/iPhone|iPad|iPod/.test(navigator.userAgent)?'في Safari: اضغط مشاركة، ثم «إضافة إلى الشاشة الرئيسية».':'من قائمة المتصفح اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».');
-  };
+  panel.querySelector('[data-app="install"]').onclick=()=>requestInstall(message);
   panel.querySelector('[data-app="update"]').onclick=()=>registration?.waiting?.postMessage({type:'ACTIVATE_UPDATE'});
  };
  window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;status()});
- window.addEventListener('appinstalled',()=>{installPrompt=null;status()});
+ window.addEventListener('appinstalled',()=>{installPrompt=null;ls.set('mj:install-nudge-dismissed',Date.now());status()});
+ mobileScreen.addEventListener('change',refreshInstallNudge);
  window.addEventListener('online',status);window.addEventListener('offline',status);
  if(!isLocal&&isSecureContext&&'serviceWorker' in navigator){
   let hadController=!!navigator.serviceWorker.controller;
