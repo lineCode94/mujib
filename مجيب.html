@@ -327,6 +327,15 @@ body[data-map-view] #t3{height:100%;max-width:1100px}
 @keyframes mapExampleIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.map-explorer[data-mode=detail] .map-step-open,.map-step-example{animation:none}}
 @media(max-width:699px){.map-leaf{width:300px;height:170px;font-size:34px;line-height:1.25;padding:28px 22px}.map-leaf-long{font-size:28px}.map-subtopic{font-size:29px;line-height:1.5}.map-subtopic-count{font-size:18px}.map-leaf-number{width:42px;height:42px;font-size:26px;top:8px;right:8px}.map-branch-title{width:360px;font-size:30px}.map-branch-title b{font-size:30px}.map-explorer[data-mode=detail] .map-step-open{width:380px;height:300px;padding:44px 26px 24px}.map-step-open .map-leaf-number{width:34px;height:34px;font-size:20px}}
+.map-detail{position:absolute;z-index:5;left:50%;top:50%;transform:translate(-50%,-50%);width:min(440px,calc(100% - 36px));max-height:calc(100% - 32px);overflow:auto;scrollbar-width:none;padding:48px 28px 28px;background:var(--card);border:1px solid var(--pri);border-radius:22px;box-shadow:0 24px 80px -35px #0009;text-align:center}
+.map-detail h3{font:700 28px/1.8 'Amiri',serif;margin:8px 0 16px}
+.map-detail-number{display:grid;place-items:center;width:38px;height:38px;margin:0 auto;background:var(--pri);color:var(--pri-ink);border-radius:50%;font-weight:700;font-size:20px}
+.map-detail-close{position:absolute;left:12px;top:10px;width:36px;height:36px;border-radius:50%;background:var(--soft);color:var(--pri);font-size:25px;line-height:1}
+.map-detail .map-step-example{animation:none;font-family:'Amiri',serif;font-size:25px;line-height:1.9}
+.map-detail .map-step-example p{margin:0}
+.map-explorer[data-mode=detail] .map-world{opacity:.16;pointer-events:none}
+.map-viewport{margin-bottom:0}
+@media(max-width:520px){.map-detail{padding:40px 20px 22px}.map-detail h3{font-size:25px}.map-detail .map-step-example{font-size:23px}}
 
 /* map-style-end */
 /* pwa-style-start */
@@ -585,10 +594,9 @@ function renderMap(){
  el.innerHTML=`<div class="map-explorer" data-mode="overview">
  <header class="map-heading"><div><h2>ازاي أدعي؟</h2><p class="map-location">اختار فرع واستكشف تفاصيله</p></div><button class="map-home" data-map-action="home" aria-label="الخريطة الرئيسية">${svg('<path d="M9 4H4v5M15 4h5v5M4 15v5h5M20 15v5h-5"/>')}<span>الخريطة الرئيسية</span></button></header>
  <div class="map-viewport" role="region" aria-label="خريطة الدعاء التفاعلية"><div class="map-camera"><div class="map-world"></div></div></div>
- <footer class="map-controls"><button data-map-action="back" class="map-back">${svg('<path d="M9 6l6 6-6 6"/>')}<span>رجوع</span></button><span class="map-status" role="status" aria-live="polite">خرائط الدعاء</span><span class="map-hint">اضغط على أي فرع</span></footer>
- <p class="map-source">المصدر: «الدعاء من الكتاب والسنة» للدكتور سعيد بن وهف القحطاني</p></div>`;
+ </div>`;
  const explorer=el.querySelector('.map-explorer'),viewport=el.querySelector('.map-viewport'),world=el.querySelector('.map-world'),camera=el.querySelector('.map-camera');
- const state={branch:null,group:null,item:null};let mobile=false;
+ const state={branch:null,group:null,item:null};let mobile=false,flight=null,flightSerial=0;
  const point=(x,y)=>`left:${x}px;top:${y}px`;
  const anchors=()=>mobile?[[0,-100],[0,0],[0,100],[0,200],[0,300]]:[[0,-270],[440,-70],[280,290],[-280,290],[-440,-70]];
  const leafPoint=i=>[i%2===0?(mobile?170:185):-(mobile?170:185),(mobile?170:150)+Math.floor(i/2)*(mobile?200:150)];
@@ -598,14 +606,13 @@ function renderMap(){
   camera.style.transform=`translate(${-cx*scale}px,${-cy*scale}px) scale(${scale})`;
  }
  function paint(){
+  viewport.querySelector('.map-detail')?.remove();
   if(!viewport.clientWidth||!viewport.clientHeight)return;
   mobile=viewport.clientWidth<600;const view=mode(),positions=anchors();explorer.dataset.mode=view;
   if(view==='overview'){
    const root=mobile?[0,-260]:[0,0];
    world.innerHTML=`<svg class="map-lines" aria-hidden="true">${positions.map(([x,y])=>`<path d="M ${root[0]} ${root[1]} Q ${x*.2} ${y} ${x} ${y}"/>`).join('')}</svg><div class="map-hub" style="${point(...root)}"><span>ازاي</span><strong>أدعي؟</strong><small>رحلة الدعاء</small></div>${MAP.map((b,i)=>`<button class="map-branch" data-map-branch="${i}" style="${point(...positions[i])};--branch:${b.c};--delay:${i*70}ms"><span class="map-branch-icon">${svg(BI[i])}</span><span><b>${esc(b.t)}</b><small>${i===0?'خمس خطوات':ar(MAP_TOPICS[i].length)+' خرائط'}</small></span><span class="map-enter" aria-hidden="true">↖</span></button>`).join('')}`;
    el.querySelector('.map-location').textContent='اختار فرع واستكشف خرائطه';
-   el.querySelector('.map-status').textContent='خرائط الدعاء';
-   el.querySelector('.map-hint').textContent='اضغط على أي فرع';
    move(0,mobile?0:15,mobile?360:1220,mobile?700:740);
   }else{
    const branch=MAP[state.branch],[ax,ay]=positions[state.branch],topics=MAP_TOPICS[state.branch];
@@ -616,47 +623,61 @@ function renderMap(){
    explorer.style.setProperty('--branch',branch.c);
    world.innerHTML=`<svg class="map-lines map-inner-lines" aria-hidden="true">${entries.map((_,i)=>{const [x,y]=leafPoint(i);return `<path d="M ${ax} ${ay+30} C ${ax} ${ay+y*.55} ${ax+x} ${ay+y*.55} ${ax+x} ${ay+y}"/>`}).join('')}</svg><button class="map-branch map-branch-title" data-map-action="back" style="${point(ax,ay)};--branch:${branch.c}"><span class="map-branch-icon">${svg(BI[state.branch])}</span><b>${esc(title)}</b></button>${entries.map((entry,i)=>{const [x,y]=leafPoint(i);return `<button class="map-leaf ${entry.topic?'map-subtopic ':''}${entry.title.length>55?'map-leaf-long ':''}${state.item===entry.index&&!entry.topic?'is-selected':''}" data-map-${entry.topic?'group':'item'}="${entry.index}" style="${point(ax+x,ay+y)};--delay:${i*55}ms" ${entry.topic?'':`aria-pressed="${state.item===entry.index}"`} ${view==='detail'&&state.item!==entry.index?'tabindex="-1"':''}>${entry.topic?'':`<span class="map-leaf-number">${ar(i+1)}</span>`}<span class="map-leaf-text">${esc(entry.title)}</span>${entry.topic?`<small class="map-subtopic-count">${ar(entry.count)} نقاط</small>`:''}<span class="map-leaf-expand" aria-hidden="true">↗</span></button>`}).join('')}`;
    el.querySelector('.map-location').textContent='ازاي أدعي؟ / '+branch.t+(topic?' / '+topic.title:'');
-   el.querySelector('.map-status').textContent=view==='branch'?'اختار عنوانًا فرعيًا':view==='detail'?branch.k[state.item]:title;
-   el.querySelector('.map-hint').textContent=view==='branch'?'كل عنوان يفتح خريطته':view==='detail'?'اضغط خارج البطاقة للرجوع':'اضغط على نقطة لتقريبها';
+   const rows=Math.ceil(entries.length/2),bottom=(mobile?170:150)+(rows-1)*(mobile?200:150)+(mobile?100:85);
+   move(ax,ay+(bottom-60)/2,mobile?690:760,bottom+100);
    if(view==='detail'){
-    if(state.branch===0){
-     const selected=world.querySelector('.map-leaf.is-selected');selected.classList.add('map-step-open');
-     selected.insertAdjacentHTML('beforeend',`<span class="map-step-example"><span class="map-example-label">مثال توضيحي</span><span>${esc(STEP_EXAMPLES[state.item])}</span></span>`);
-    }
-    const [x,y]=leafPoint(entries.findIndex(e=>e.index===state.item));move(ax+x,ay+y,state.branch===0?410:340,state.branch===0?340:(mobile?215:160),1.65);
-   }else{
-    const rows=Math.ceil(entries.length/2),bottom=(mobile?170:150)+(rows-1)*(mobile?200:150)+(mobile?100:85);
-    move(ax,ay+(bottom-60)/2,mobile?690:760,bottom+100);
+    const detail=document.createElement('article');detail.className='map-detail';detail.setAttribute('role','dialog');detail.setAttribute('aria-modal','true');detail.setAttribute('aria-label',branch.k[state.item]);
+    detail.innerHTML=`<button class="map-detail-close" data-map-action="back" aria-label="العودة للخريطة">×</button><span class="map-detail-number">${ar(indices.indexOf(state.item)+1)}</span><h3>${esc(branch.k[state.item])}</h3>${state.branch===0?`<div class="map-step-example"><span class="map-example-label">مثال توضيحي</span><p>${esc(STEP_EXAMPLES[state.item])}</p></div>`:''}`;
+    detail.onkeydown=e=>{if(e.key==='Tab'){e.preventDefault();detail.querySelector('button').focus()}};
+    viewport.append(detail);
    }
   }
-  el.querySelector('.map-back').disabled=view==='overview';
  }
- function home(){state.branch=null;state.group=null;state.item=null;paint();el.querySelector('[data-map-action="home"]').focus({preventScroll:true})}
+ function reset(){flightSerial++;flight?.cancel();flight=null;camera.style.transition='';state.branch=null;state.group=null;state.item=null;paint()}
+ function home(){reset();el.querySelector('[data-map-action="home"]').focus({preventScroll:true})}
  function back(){
+  if(flight){reset();return;}
   if(state.item!==null)state.item=null;
   else if(state.group!==null)state.group=null;
   else{home();return;}
   paint();el.querySelector('.map-branch-title')?.focus({preventScroll:true});
  }
+ function enter(change,button){
+  if(flight)return;
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches){change();paint();el.querySelector('.map-branch-title')?.focus({preventScroll:true});return;}
+  const serial=++flightSerial,current=getComputedStyle(camera).transform;
+  const matrix=new DOMMatrix(current),scale=Math.min(2,Math.max(.85,matrix.a*2.2));
+  const x=parseFloat(button.style.left),y=parseFloat(button.style.top);
+  const target=`translate(${-x*scale}px,${-y*scale}px) scale(${scale})`;
+  flight=camera.animate([{transform:current},{transform:target}],{duration:400,easing:'cubic-bezier(.25,.6,.3,1)',fill:'forwards'});
+  flight.onfinish=()=>{
+   if(serial!==flightSerial)return;
+   camera.style.transition='none';camera.style.transform=target;flight.cancel();flight=null;
+   void camera.offsetWidth;camera.style.transition='';
+   requestAnimationFrame(()=>{if(serial!==flightSerial)return;change();paint();el.querySelector('.map-branch-title')?.focus({preventScroll:true})});
+  };
+ }
  explorer.addEventListener('click',e=>{
+  if(e.target.closest('.map-detail')&&!e.target.closest('button'))return;
   const button=e.target.closest('button');
   if(!button){if((e.target.closest('.map-viewport')||e.target===explorer)&&state.branch!==null)back();return;}
   if(button.disabled)return;
-  if(button.hasAttribute('data-map-branch')){state.branch=+button.dataset.mapBranch;state.group=null;state.item=null;paint();el.querySelector('.map-back').focus({preventScroll:true})}
-  else if(button.hasAttribute('data-map-group')){state.group=+button.dataset.mapGroup;state.item=null;paint();el.querySelector('.map-branch-title').focus({preventScroll:true})}
-  else if(button.hasAttribute('data-map-item')){state.item=+button.dataset.mapItem;paint();el.querySelector('.map-leaf.is-selected')?.focus({preventScroll:true})}
+  if(button.hasAttribute('data-map-branch'))enter(()=>{state.branch=+button.dataset.mapBranch;state.group=null;state.item=null},button)
+  else if(button.hasAttribute('data-map-group'))enter(()=>{state.group=+button.dataset.mapGroup;state.item=null},button)
+  else if(button.hasAttribute('data-map-item')){state.item=+button.dataset.mapItem;paint();viewport.querySelector('.map-detail-close')?.focus({preventScroll:true})}
   else if(button.dataset.mapAction==='home')home();
   else if(button.dataset.mapAction==='back')back();
  });
  document.addEventListener('keydown',e=>{
   if(el.classList.contains('on')&&e.key==='Escape'&&!e.altKey&&!e.ctrlKey&&!e.metaKey){e.preventDefault();back()}
  });
- new ResizeObserver(paint).observe(viewport);mapExplorer={fit:paint};paint();
+ new ResizeObserver(paint).observe(viewport);mapExplorer={fit:paint,reset};paint();
 }
 
 
 /* ---------- التنقل ---------- */
 function show(i){
+ if(i!==3)mapExplorer?.reset();
  document.body.toggleAttribute('data-map-view',i===3);
  if(i===3)requestAnimationFrame(()=>mapExplorer?.fit());
  if(i!==1&&i!==2)delete document.body.dataset.readerTheme;
