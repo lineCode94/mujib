@@ -1,5 +1,5 @@
 const PREFIX='mujib-app-'+encodeURIComponent(new URL(self.registration.scope).pathname)+'-';
-const CACHE=PREFIX+'0ba5f5cb243b';
+const CACHE=PREFIX+'9ac9f5b78b91';
 const FILES=["./", "./index.html", "./مجيب.html", "./manifest.webmanifest", "./assets/Amiri-OFL.txt", "./assets/IBM-Plex-Arabic-OFL.txt", "./assets/icon-180.png", "./assets/icon-192.png", "./assets/icon-512.png", "./assets/icon-maskable-512.png", "./assets/logo.svg"];
 self.addEventListener('install',event=>{
  event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(FILES.map(url=>new Request(url,{cache:'reload'})))));

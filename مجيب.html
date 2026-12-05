@@ -606,7 +606,7 @@ function renderMap(){
  <div class="map-viewport" role="region" aria-label="خريطة الدعاء التفاعلية"><div class="map-camera"><div class="map-world"></div></div></div>
  </div>`;
  const explorer=el.querySelector('.map-explorer'),viewport=el.querySelector('.map-viewport'),world=el.querySelector('.map-world'),camera=el.querySelector('.map-camera');
- const state={branch:null,group:null,item:null};let mobile=false,flight=null,flightSerial=0;
+ const state={branch:null,group:null,item:null,origin:null};let mobile=false,flight=null,flightSerial=0;
  const point=(x,y)=>`left:${x}px;top:${y}px`;
  const anchors=()=>mobile?[[0,-100],[0,0],[0,100],[0,200],[0,300]]:[[0,-270],[440,-70],[280,290],[-280,290],[-440,-70]];
  const leafPoint=i=>[i%2===0?(mobile?170:185):-(mobile?170:185),(mobile?170:150)+Math.floor(i/2)*(mobile?200:150)];
@@ -625,7 +625,7 @@ function renderMap(){
    el.querySelector('.map-location').textContent='اختار فرع واستكشف خرائطه';
    move(0,mobile?0:15,mobile?360:1220,mobile?700:740);
   }else{
-   const branch=MAP[state.branch],[ax,ay]=positions[state.branch],topics=MAP_TOPICS[state.branch];
+   const branch=MAP[state.branch],[ax,ay]=state.group!==null&&state.origin?state.origin:positions[state.branch],topics=MAP_TOPICS[state.branch];
    const topic=state.group===null?null:topics[state.group];
    const indices=state.branch===0?branch.k.map((_,i)=>i):topic?.items;
    const entries=view==='branch'?topics.map((g,i)=>({title:g.title,index:i,topic:true,count:g.items.length})):indices.map(i=>({title:branch.k[i],index:i}));
@@ -643,12 +643,12 @@ function renderMap(){
    }
   }
  }
- function reset(){flightSerial++;flight?.cancel();flight=null;camera.style.transition='';state.branch=null;state.group=null;state.item=null;paint()}
+ function reset(){flightSerial++;flight?.cancel();flight=null;camera.style.transition='';state.branch=null;state.group=null;state.item=null;state.origin=null;paint()}
  function home(){reset();el.querySelector('[data-map-action="home"]').focus({preventScroll:true})}
  function back(){
   if(flight){reset();return;}
   if(state.item!==null)state.item=null;
-  else if(state.group!==null)state.group=null;
+  else if(state.group!==null){state.group=null;state.origin=null;}
   else{home();return;}
   paint();el.querySelector('.map-branch-title')?.focus({preventScroll:true});
  }
@@ -656,10 +656,10 @@ function renderMap(){
   if(flight)return;
   if(matchMedia('(prefers-reduced-motion:reduce)').matches){change();paint();el.querySelector('.map-branch-title')?.focus({preventScroll:true});return;}
   const serial=++flightSerial,current=getComputedStyle(camera).transform;
-  const matrix=new DOMMatrix(current),scale=Math.min(2,Math.max(.85,matrix.a*2.2));
+  const matrix=new DOMMatrix(current),scale=Math.min(2.6,Math.max(1.1,matrix.a*2.8));
   const x=parseFloat(button.style.left),y=parseFloat(button.style.top);
   const target=`translate(${-x*scale}px,${-y*scale}px) scale(${scale})`;
-  flight=camera.animate([{transform:current},{transform:target}],{duration:400,easing:'cubic-bezier(.25,.6,.3,1)',fill:'forwards'});
+  flight=camera.animate([{transform:current},{transform:target}],{duration:650,easing:'cubic-bezier(.22,.65,.25,1)',fill:'forwards'});
   flight.onfinish=()=>{
    if(serial!==flightSerial)return;
    camera.style.transition='none';camera.style.transform=target;flight.cancel();flight=null;
@@ -672,8 +672,8 @@ function renderMap(){
   const button=e.target.closest('button');
   if(!button){if((e.target.closest('.map-viewport')||e.target===explorer)&&state.branch!==null)back();return;}
   if(button.disabled)return;
-  if(button.hasAttribute('data-map-branch'))enter(()=>{state.branch=+button.dataset.mapBranch;state.group=null;state.item=null},button)
-  else if(button.hasAttribute('data-map-group'))enter(()=>{state.group=+button.dataset.mapGroup;state.item=null},button)
+  if(button.hasAttribute('data-map-branch'))enter(()=>{state.branch=+button.dataset.mapBranch;state.group=null;state.item=null;state.origin=null},button)
+  else if(button.hasAttribute('data-map-group'))enter(()=>{state.group=+button.dataset.mapGroup;state.item=null;state.origin=[parseFloat(button.style.left),parseFloat(button.style.top)]},button)
   else if(button.hasAttribute('data-map-item')){state.item=+button.dataset.mapItem;paint();viewport.querySelector('.map-detail-close')?.focus({preventScroll:true})}
   else if(button.dataset.mapAction==='home')home();
   else if(button.dataset.mapAction==='back')back();
