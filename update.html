@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0a1915"><title>تحديث مجيب</title><style>body{margin:0;min-height:100dvh;display:grid;place-items:center;background:#0a1915;color:#e8eee8;font:17px/1.9 Tahoma,sans-serif;text-align:center}main{max-width:420px;padding:30px}h1{color:#dbc58f;font-size:36px;margin:0 0 20px}p{color:#a6bcb1}a{color:#7fd6c0}button{padding:12px 24px;border:0;border-radius:12px;background:#7fd6c0;color:#06211b;font:inherit;cursor:pointer}</style></head><body><main><h1>مجيب</h1><p id="status" role="status">جارٍ تحميل أحدث نسخة…<br>أدعيتك المحفوظة ستظل كما هي.</p><button id="retry" hidden>إعادة المحاولة</button><p><a href="./مجيب.html#how">فتح مجيب</a></p></main><script>
+const message=document.querySelector('#status'),retry=document.querySelector('#retry');
+async function update(){
+ retry.hidden=true;
+ try{
+  if(!navigator.onLine)throw new Error('اتصل بالإنترنت لتحميل التحديث، ثم أعد المحاولة.');
+  const target=new URL('./مجيب.html',location.href);target.searchParams.set('updated',Date.now());target.hash='how';
+  const go=()=>location.replace(target.href);
+  if(!('serviceWorker' in navigator)){go();return;}
+  const registration=await navigator.serviceWorker.getRegistration();
+  if(!registration){go();return;}
+  await registration.update();
+  if(registration.installing)await new Promise((resolve,reject)=>{
+   const worker=registration.installing,timer=setTimeout(()=>reject(new Error('التحديث يستغرق وقتًا أطول. أعد المحاولة.')),45000);
+   const check=()=>{if(worker.state==='installed'||worker.state==='activated'){clearTimeout(timer);resolve()}else if(worker.state==='redundant'){clearTimeout(timer);reject(new Error('تعذّر تحميل التحديث. أعد المحاولة.'))}};
+   worker.addEventListener('statechange',check);check();
+  });
+  await new Promise(resolve=>setTimeout(resolve,100));
+  if(registration.waiting){navigator.serviceWorker.addEventListener('controllerchange',go,{once:true});registration.waiting.postMessage({type:'ACTIVATE_UPDATE'})}
+  else go();
+ }catch(error){message.textContent=error.message;retry.hidden=false;}
+}
+retry.onclick=update;update();
+</script></body></html>

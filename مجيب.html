@@ -726,6 +726,7 @@ const h={duas:0,book:1,munajat:2,how:3}[location.hash.slice(1)];if(h)show(h);
  let installPrompt=null,registration=null;
  const isLocal=location.protocol==='file:';
  let offlineReady=false,offlineError=false;
+ let applyingUpdate=false;
  let installNudge=null;
  const mobileScreen=matchMedia('(max-width:699px)');
  const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1);
@@ -756,6 +757,10 @@ const h={duas:0,book:1,munajat:2,how:3}[location.hash.slice(1)];if(h)show(h);
   document.querySelectorAll('[data-app="install"]').forEach(e=>{e.hidden=isLocal||matchMedia('(display-mode: standalone)').matches||navigator.standalone});
   document.querySelectorAll('[data-app="update"]').forEach(e=>e.hidden=!registration?.waiting);
   refreshInstallNudge();
+  const draft=[...document.querySelectorAll('#nt,#g')].some(e=>e.value.trim());
+  const editing=document.activeElement?.matches('input,textarea,select');
+  const importing=document.querySelector('.app-import-file')?.files.length;
+  if(registration?.waiting&&!applyingUpdate&&!draft&&!editing&&!importing){applyingUpdate=true;registration.waiting.postMessage({type:'ACTIVATE_UPDATE'})}
  }
  window.renderAppPanel=()=>{
   const panel=document.createElement('section');panel.className='app-panel';
@@ -800,7 +805,7 @@ const h={duas:0,book:1,munajat:2,how:3}[location.hash.slice(1)];if(h)show(h);
   navigator.serviceWorker.addEventListener('controllerchange',()=>{if(hadController)location.reload();else{hadController=true;offlineReady=true;status()}});
   navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(async reg=>{
    registration=reg;await navigator.serviceWorker.ready;offlineReady=true;status();
-   reg.addEventListener('updatefound',()=>reg.installing?.addEventListener('statechange',status));
+   reg.addEventListener('updatefound',()=>reg.installing?.addEventListener('statechange',()=>setTimeout(status,0)));
   }).catch(()=>{offlineError=true;status()});
  }
  renderAppPanel();
