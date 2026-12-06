@@ -361,6 +361,62 @@ body[data-map-view] #t3{height:100%;max-width:1100px}
 @media(display-mode:standalone){.home-install-button{display:none}}
 
 /* home-style-end */
+/* nusuk-style-start */
+body:not([data-reader-theme]){--bg:#f5f5f3;--card:#fff;--ink:#232624;--mute:#70756f;--pri:#78602c;--pri-ink:#fff;--soft:#efefeb;--gold:#cd9c34;--line:#e7e7e2;--sh:0 8px 28px -20px #24292235;background:var(--bg);color:var(--ink);color-scheme:light}
+#t4{max-width:1100px}
+.home-page{max-width:none;padding:0 0 28px}
+.home-hero{position:relative;isolation:isolate;overflow:hidden;padding:28px 34px 24px;color:#fff;border-radius:32px 32px 42px 42px;background:radial-gradient(ellipse at 12% 115%,#e9b05e 0,transparent 58%),radial-gradient(ellipse at 105% 105%,#cc755e 0,transparent 62%),linear-gradient(125deg,#386d91 0%,#517879 48%,#ac7169 100%)}
+.home-hero:before{content:'';position:absolute;inset:0;z-index:-1;opacity:.1;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.75' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='white' filter='url(%23n)' d='M0 0h160v160H0z'/%3E%3C/svg%3E")}
+.home-brand-row{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:30px}
+.home-brand{display:flex;align-items:center;gap:10px;font:700 35px/1.2 'Amiri',serif}
+.home-brand-icon{width:48px;height:48px;display:inline-flex}.home-brand-icon svg{width:100%;height:100%;stroke:none}
+.home-brand-row .home-basmala{font:400 18px/1.6 'Amiri',serif;color:#fff;margin:0}
+.home-hero-links{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid #ffffff21;border-bottom:1px solid #ffffff21;padding:18px 0;gap:0}
+.home-hero-links button{display:flex;flex-direction:column;align-items:center;gap:9px;font-size:14px;font-weight:400;color:#fff;min-height:76px;justify-content:center;border-inline-end:1px solid #ffffff24}
+.home-hero-links button:last-child{border:0}.home-hero-links svg{width:28px;height:28px;stroke-width:1.5}
+.home-hero-bottom{display:flex;justify-content:space-between;align-items:center;gap:18px;max-width:660px;margin:24px auto 12px}
+.home-hero-bottom .home-hijri{font-size:12px;opacity:.92;margin:0 0 4px}.home-hero-bottom h1{font:400 43px/1.35 'Amiri',serif;margin:0 0 3px;color:#fff}.home-hero-bottom p{font-size:14px;line-height:1.8;margin:0;color:#fff}
+.home-round-action{width:65px;height:65px;flex:none;display:grid;place-items:center;border-radius:50%;border:1.5px solid #fff;color:#fff;position:relative}.home-round-action:before{content:'';width:10px;height:10px;border-radius:50%;background:#efbb47;position:absolute;top:4px;right:6px}.home-round-action svg{width:27px;height:27px;stroke-width:1.5}
+.home-hero-handle{display:block;width:36px;height:4px;border-radius:5px;background:#ffffff70;margin:19px auto 0}
+.home-shortcuts{display:grid;grid-template-columns:repeat(5,1fr);background:#fff;border-radius:0 0 28px 28px;padding:24px 12px 21px;gap:8px;margin-bottom:26px}
+.home-shortcuts button{display:flex;flex-direction:column;align-items:center;gap:11px;padding:0;color:#222824}
+.home-shortcuts button>span{width:62px;height:62px;border-radius:21px;background:linear-gradient(#f5f5f3,#fafaf9);display:grid;place-items:center}.home-shortcuts svg{width:27px;height:27px;stroke-width:1.5}.home-shortcuts small{font-size:14px;font-weight:400}
+.home-prompt{position:relative;overflow:hidden;text-align:center;padding:36px 30px;background:radial-gradient(ellipse at 100% 0%,#e7dcf5,transparent 48%),radial-gradient(ellipse at 20% 115%,#f4d79c,transparent 52%),#fcfaf4;border-radius:25px;margin:0 0 30px}
+.home-prompt-label{font-size:12px;color:#8b754f}.home-prompt h2{font-size:28px;font-weight:400;line-height:1.6;margin:8px 0 10px}.home-prompt p{font-size:15px;line-height:1.9;color:#52534c;max-width:620px;margin:0 auto 20px}
+.home-dark-button{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:#17221d;color:#fff;min-height:42px;border-radius:999px;padding:8px 21px;font-size:14px;font-weight:400}.home-dark-button svg{width:19px;height:19px}
+.home-library{margin:0 0 28px}.home-section-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 4px 15px}.home-section-heading h2{font-size:20px;font-weight:500;line-height:1.7}.home-section-heading>span{font-size:12px;color:var(--mute)}
+.home-books{display:grid;grid-template-columns:1fr 1fr;gap:16px}.home-book{padding:16px;background:#fff;border-radius:24px;text-align:start;min-width:0}.home-book strong{font-weight:500;font-size:16px;display:block;margin-top:13px}.home-book>small{display:block;color:var(--mute);font-size:12px;margin-top:3px}
+.home-book-art{height:190px;border-radius:14px;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;color:#e6d59b;box-shadow:inset -8px 0 10px -8px #0008;border-inline-start:4px solid #c6ad70;background:linear-gradient(145deg,#183d32,#0e2720);overflow:hidden}.home-book-art:before{content:'';position:absolute;inset:12px;border:1px solid #e6d59b55;border-radius:4px}.home-book-art span{font:700 42px/1.3 'Amiri',serif;z-index:1}.home-book-art small{font:400 18px/1.8 'Amiri',serif;z-index:1}.home-book-art i{font-style:normal;font-size:21px;margin-top:14px}.home-book-art-mun{background:linear-gradient(145deg,#72634d,#39372e);border-color:#baa17d;color:#f5e8cd}
+.home-map-card{display:flex;align-items:center;gap:22px;background:#fff;border-radius:24px;padding:26px;margin:0 0 24px}.home-map-card-icon{width:70px;height:70px;flex:none;border-radius:22px;display:grid;place-items:center;background:#f2e9d5;color:#997123}.home-map-card-icon svg{width:37px;height:37px;stroke-width:1.3}.home-map-card h2{font-size:21px;line-height:1.7;font-weight:500;margin:0 0 5px}.home-map-card p{color:var(--mute);font-size:13px;line-height:1.9;margin:0 0 12px}.home-map-card button{display:flex;gap:8px;align-items:center;font-size:13px;color:#80622c;padding:0}.home-map-card button svg{width:17px;height:17px}
+.home-offline{background:transparent;border:0;padding:0 8px;gap:16px}.home-offline h3{font-size:16px;font-weight:500}.home-offline p{font-size:12px}.home-data-note{font-size:11px;margin-top:16px}
+body:not([data-reader-theme]) nav{background:#fff;border:0;box-shadow:0 6px 26px #1c241a06;border-radius:26px}
+body:not([data-reader-theme]) nav button{color:#555c54;background:transparent}
+body:not([data-reader-theme]) nav button.on{color:#ab7823;background:#f9f5eb}
+body:not([data-reader-theme]) nav button.on svg{color:#cf9c31;stroke-width:2.3}
+body:not([data-reader-theme]) .hero{background:radial-gradient(ellipse at 5% 120%,#d9a65d,transparent 60%),linear-gradient(120deg,#386c88,#54766e 55%,#ae775f)}
+body:not([data-reader-theme]) .hero:before{opacity:.4}
+body:not([data-reader-theme]) .cat{border-radius:22px;box-shadow:none;border:1px solid #e8e8e2;padding:16px}
+body:not([data-reader-theme]) .ic{background:#f4f4f1;color:#424b43;border-radius:18px}
+body:not([data-reader-theme]) .goal{border-color:#e5d4ad;background:radial-gradient(ellipse at bottom,#f9e8c4,transparent 70%),#fffdf7;box-shadow:none}
+body:not([data-reader-theme]) .btn{background:#1b2922;border-radius:999px;font-weight:500}
+body:not([data-reader-theme]) .item,body:not([data-reader-theme]) .card{box-shadow:none;border:1px solid #e8e8e1;border-radius:20px}
+@media(min-width:1000px){body:not([data-reader-theme]) nav{padding:18px 12px}body:not([data-reader-theme]) nav button{padding:15px 16px}}
+@media(max-width:699px){
+ body:not([data-reader-theme]):not([data-map-view]) main{padding:0 0 16px}
+ #t0{padding:0 16px}#t0 .hero{margin:0 -16px 18px;border-radius:0 0 32px 32px;padding:24px 20px 22px}#t0 .back{padding-top:16px}
+ .home-page{padding:0 0 20px}.home-hero{border-radius:0 0 32px 32px;padding:24px 20px 18px}.home-brand-row{margin-bottom:24px}.home-brand{font-size:29px;gap:8px}.home-brand-icon{width:43px;height:43px}.home-brand-row .home-basmala{font-size:15px}
+ .home-hero-links{padding:14px 0}.home-hero-links button{font-size:12px;gap:9px;min-height:70px}.home-hero-links svg{width:26px;height:26px}
+ .home-hero-bottom{margin:22px 0 8px}.home-hero-bottom h1{font-size:37px}.home-hero-bottom p{font-size:12px}.home-hero-bottom .home-hijri{font-size:11px}.home-round-action{width:55px;height:55px}
+ .home-shortcuts{padding:23px 13px 20px;gap:3px;margin-bottom:22px;border-radius:0 0 25px 25px}.home-shortcuts button>span{width:51px;height:51px;border-radius:18px}.home-shortcuts svg{width:24px;height:24px}.home-shortcuts small{font-size:12px}
+ .home-prompt{margin:0 12px 24px;padding:27px 20px;border-radius:24px}.home-prompt h2{font-size:23px}.home-prompt p{font-size:13px;margin-bottom:18px}.home-prompt-label{font-size:11px}
+ .home-library{margin:0 12px 23px}.home-section-heading{margin:0 3px 12px}.home-section-heading h2{font-size:17px}.home-section-heading>span{font-size:11px}.home-books{gap:10px}.home-book{padding:11px;border-radius:20px}.home-book-art{height:155px}.home-book-art span{font-size:32px}.home-book-art small{font-size:14px}.home-book-art:before{inset:8px}.home-book strong{font-size:12px;line-height:1.8}.home-book>small{font-size:10px}
+ .home-map-card{margin:0 12px 24px;padding:21px 18px;gap:14px}.home-map-card-icon{width:54px;height:54px;border-radius:17px}.home-map-card-icon svg{width:29px;height:29px}.home-map-card h2{font-size:18px}.home-map-card p{font-size:12px}.home-map-card button{font-size:12px}
+ .home-offline{margin:0 16px;padding:0;gap:10px}.home-data-note{margin-inline:20px}
+ body:not([data-reader-theme]) nav{margin:0 0 0;border-radius:27px 27px 0 0;padding:10px 7px calc(8px + env(safe-area-inset-bottom,0px));box-shadow:0 -4px 24px #00000004}
+ body:not([data-reader-theme]) nav button{border-radius:16px;font-size:10.5px;padding:6px 1px;gap:3px}body:not([data-reader-theme]) nav button.on{background:transparent;color:#a57b26}body:not([data-reader-theme]) nav button.on svg{fill:#d7a1351c}
+}
+
+/* nusuk-style-end */
 /* pwa-style-start */
 .app-brand{display:flex;align-items:center;gap:10px;font-family:'Amiri',serif;font-size:29px;font-weight:700;line-height:1}
 .app-brand-mark{display:inline-flex;width:48px;height:48px;flex:none}
@@ -389,10 +445,24 @@ body[data-map-view] #t3{height:100%;max-width:1100px}
 .app-nudge-install{flex:none;background:var(--pri);color:var(--pri-ink);font-size:12px;font-weight:700;padding:10px 12px;border-radius:12px;min-height:42px}
 .app-nudge-close{position:absolute;left:6px;top:0;width:25px;height:25px;font-size:20px;line-height:1;color:var(--mute);border-radius:50%}
 @keyframes appNudgeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-@media(min-width:700px),(display-mode:standalone){.app-install-nudge{display:none}}
+@media(display-mode:standalone){.app-install-nudge{display:none}}
 @media(prefers-reduced-motion:reduce){.app-install-nudge{animation:none}}
+
 .dua-save-status{font-size:12px;line-height:1.8;color:var(--pri);margin:4px 2px 12px}
 .dua-save-status[data-error=true]{color:#b94738;background:var(--card);border:1px solid currentColor;border-radius:10px;padding:10px}
+.app-install-nudge{top:calc(12px + env(safe-area-inset-top,0px));bottom:auto;left:50%;right:auto;transform:translateX(-50%);width:min(580px,calc(100% - 32px));background:#1d3531;color:#f8f4e8;border:1px solid #3e5651;border-radius:21px;padding:16px 18px;gap:13px;box-shadow:0 14px 35px #14221b20;animation:appBannerIn .25s ease-out}
+.app-nudge-icon{order:1;width:46px;height:46px}.app-nudge-copy{order:2}.app-nudge-copy strong{font:700 28px/1.15 'Amiri',serif}.app-nudge-copy p{color:#bdcec4;font-size:12px;margin-top:5px}.app-nudge-copy .app-nudge-help{color:#f5eee0;font-size:12px;line-height:1.8}.app-nudge-install{order:3;background:#d5aa3c;color:#242113;font-size:13px;padding:11px 16px;min-height:44px;border-radius:13px}.app-nudge-close{order:4;position:static;color:#b4c9c0;flex:none;width:28px;height:34px;font-size:23px}
+body[data-install-banner] main{padding-top:var(--install-banner-height,116px)!important}
+@media(min-width:1000px){.app-install-nudge{left:calc((100% - 260px)/2);width:min(580px,calc(100% - 320px))}}
+@media(max-width:699px){.app-install-nudge{left:10px;right:10px;transform:none;width:auto;padding:12px 11px;gap:9px;border-radius:17px;top:calc(8px + env(safe-area-inset-top,0px))}.app-nudge-icon{width:38px;height:38px}.app-nudge-copy strong{font-size:24px}.app-nudge-copy p{font-size:10px;line-height:1.6}.app-nudge-install{font-size:11px;padding:9px 11px;min-height:40px}.app-nudge-close{width:21px;font-size:21px}}
+@media(display-mode:standalone){.app-install-nudge{display:none}}
+@keyframes appBannerIn{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.app-install-nudge{animation:none}}
+
+.app-install-nudge{background:linear-gradient(125deg,#103d30,#08291f);border-color:#c5aa6859;box-shadow:0 14px 36px #0c2c2429}
+.app-nudge-copy strong{color:#ead69b}.app-nudge-copy p{color:#bed3c7}.app-nudge-icon{border:1px solid #d9bd742e;border-radius:13px;overflow:hidden}
+.app-nudge-install{background:#d9bd7a;color:#17352a;font-weight:700;box-shadow:inset 0 1px #fff4}
+.app-nudge-install:hover{background:#e4cd95}.app-nudge-close{color:#c2d7cc}
 
 /* pwa-style-end */
 /* fonts-style-start */
@@ -826,11 +896,14 @@ function renderMap(){
 
 function renderHome(){
  const el=$('#t4'),mark=(document.querySelector('#t0 .app-brand-mark')?.innerHTML||'').replace(/id="([^"]+)"/g,'id="home-$1"').replace(/url\(#([^)]+)\)/g,'url(#home-$1)');
- el.innerHTML=`<div class="home-page"><header class="home-intro"><p class="home-basmala">بسم الله الرحمن الرحيم</p><div class="home-emblem">${mark}</div><h1>مجيب</h1><h2>خلّي للدعاء مكانًا في يومك</h2><p class="home-description">اجمع أدعيتك، واقرأ من كتب الدعاء، واستكشف آدابه وأوقاته بخريطة تفاعلية.</p><div class="home-actions"><button class="home-primary" data-home-open="0">ابدأ بأدعيتي ${svg('<path d="M15 6l-6 6 6 6"/>')}</button><button class="home-secondary" data-home-open="3">استكشف خريطة الدعاء</button></div></header>
- <section class="home-features" aria-label="ماذا تجد في مجيب"><button class="home-feature" data-home-open="0"><span class="home-feature-icon">${svg('<path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4"/>')}</span><span><strong>أدعيتك، مرتّبة وقريبة منك</strong><small>دوّن ما في قلبك، ورتّبه حسب حياتك وأهلك وأحبابك. تُحفظ إضافاتك تلقائيًا على هذا الجهاز.</small></span><span aria-hidden="true">←</span></button><button class="home-feature" data-home-open="1"><span class="home-feature-icon">${svg('<path d="M4 5h7a2 2 0 012 2v12a2 2 0 00-2-2H4zM20 5h-7a2 2 0 00-2 2v12a2 2 0 012-2h7z"/>')}</span><span><strong>قراءة هادئة من كتب الدعاء</strong><small>«الدعاء من الكتاب والسنة» و«مناجاة المحسنين في الخلوات»، بخط قابل للتكبير ووضع ليلي.</small></span><span aria-hidden="true">←</span></button><button class="home-feature" data-home-open="3"><span class="home-feature-icon">${svg('<circle cx="12" cy="5" r="2"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="19" r="2"/><path d="M12 7v4H6v6M12 11h6v6"/>')}</span><span><strong>اعرف ازاي تدعي</strong><small>خرائط مترابطة لخطوات الدعاء وآدابه وأوقاته وأماكنه. افتح العنوان لتستكشف خريطته.</small></span><span aria-hidden="true">←</span></button></section>
- <section class="home-offline"><div><span class="home-offline-label">مجيب معاك</span><h3>ثبّته مرة، وافتحه حتى دون إنترنت</h3><p>بعد أول تحميل، تفضل الكتب والخرائط وأدعيتك متاحة أوفلاين. التثبيت اختياري، والحفظ يعمل من المتصفح أيضًا.</p></div><button class="home-primary home-install-button" data-home-install>تثبيت مجيب</button><p class="home-install-help" role="status"></p></section>
- <p class="home-data-note">الحفظ على هذا الجهاز والبروفايل، مع نسخة أمان محلية تلقائية. تحديث التطبيق يحافظ على الأدعية، ولا ينقلها تلقائيًا لجهاز آخر.</p></div>`;
- el.onclick=e=>{const button=e.target.closest('button');if(!button)return;if(button.hasAttribute('data-home-open'))show(+button.dataset.homeOpen);else if(button.hasAttribute('data-home-install'))window.requestMujibInstall?.(text=>el.querySelector('.home-install-help').textContent=text)};
+ const shortcuts=[{id:'din',title:'ديني'},{id:'dunya',title:'حياتي'},{id:'ahl',title:'أهلي'},{id:'sahb',title:'أحبابي'},{id:'mus',title:'للمسلمين'}];
+ el.innerHTML=`<div class="home-page"><header class="home-hero"><div class="home-brand-row"><div class="home-brand"><span class="home-brand-icon">${mark}</span><span>مجيب</span></div><p class="home-basmala">بسم الله الرحمن الرحيم</p></div><div class="home-hero-links"><button data-home-open="0">${svg(IC.ahl)}<span>أدعيتي</span></button><button data-home-open="1">${svg('<path d="M4 5h7a2 2 0 012 2v12a2 2 0 00-2-2H4zM20 5h-7a2 2 0 00-2 2v12a2 2 0 012-2h7z"/>')}<span>الكتاب والسنة</span></button><button data-home-open="2">${svg('<path d="M20 14.5A8 8 0 019.5 4 8 8 0 1020 14.5z"/>')}<span>مناجاة</span></button><button data-home-open="3">${svg('<circle cx="12" cy="5" r="2"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="19" r="2"/><path d="M12 7v4H6v6M12 11h6v6"/>')}<span>ازاي أدعي</span></button></div><div class="home-hero-bottom"><div><p class="home-hijri">${hij}</p><h1>فَإِنِّي قَرِيبٌ</h1><p>مساحتك للدعاء، في كل وقت</p></div><button class="home-round-action" data-home-open="0" aria-label="ابدأ بأدعيتي">${svg('<path d="M12 19V5M5 12l7-7 7 7"/>')}</button></div><span class="home-hero-handle" aria-hidden="true"></span></header>
+ <section class="home-shortcuts" aria-label="أقسام أدعيتك">${shortcuts.map(c=>`<button data-home-category="${c.id}"><span>${svg(IC[c.id])}</span><small>${c.title}</small></button>`).join('')}</section>
+ <section class="home-prompt"><span class="home-prompt-label">دعاؤك، أقرب مما تتخيّل</span><h2>خلّي للدعاء مكانًا في يومك</h2><p>دوّن ما في قلبك، ورتّب أدعيتك لنفسك وأهلك وأحبابك. وارجع لها وقت ما تحتاج.</p><button class="home-dark-button" data-home-open="0">ابدأ بأدعيتي ${svg('<path d="M19 12H5m7-7l-7 7 7 7"/>')}</button></section>
+ <section class="home-library"><div class="home-section-heading"><h2>رفيق لحظاتك الهادئة</h2><span>مكتبة الدعاء</span></div><div class="home-books"><button class="home-book" data-home-open="1"><div class="home-book-art home-book-art-dua"><span>الدعاء</span><small>من الكتاب والسنة</small><i aria-hidden="true">✦</i></div><strong>الدعاء من الكتاب والسنة</strong><small>اقرأ، وكبّر الخط كما يناسبك</small></button><button class="home-book" data-home-open="2"><div class="home-book-art home-book-art-mun"><span>مناجاة</span><small>المحسنين في الخلوات</small><i aria-hidden="true">✦</i></div><strong>مناجاة المحسنين</strong><small>كلمات تقرأها على مهل</small></button></div></section>
+ <section class="home-map-card"><span class="home-map-card-icon">${svg('<circle cx="12" cy="5" r="2"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="19" r="2"/><path d="M12 7v4H6v6M12 11h6v6"/>')}</span><div><h2>اعرف ازاي تدعي</h2><p>خطوات الدعاء وآدابه وأوقاته، في خرائط تفتحها وتستكشفها بنفسك.</p><button data-home-open="3">استكشف خريطة الدعاء ${svg('<path d="M19 12H5m7-7l-7 7 7 7"/>')}</button></div></section>
+ <section class="home-offline"><div><h3>مجيب معاك، حتى دون إنترنت</h3><p>ثبّت التطبيق للوصول بسرعة. بعد أول تحميل، الكتب والخرائط وأدعيتك متاحة أوفلاين. التثبيت اختياري، والحفظ يعمل من المتصفح أيضًا.</p></div><button class="home-dark-button home-install-button" data-home-install>تثبيت مجيب</button><p class="home-install-help" role="status"></p></section><p class="home-data-note">أدعيتك محفوظة على هذا الجهاز والبروفايل، مع نسخة أمان محلية تلقائية. تحديث التطبيق يحافظ عليها.</p></div>`;
+ el.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.hasAttribute('data-home-category')){open=b.dataset.homeCategory;renderDuas();show(0)}else if(b.hasAttribute('data-home-open'))show(+b.dataset.homeOpen);else if(b.hasAttribute('data-home-install'))window.requestMujibInstall?.(text=>el.querySelector('.home-install-help').textContent=text)};
 }
 
 
@@ -884,22 +957,24 @@ const h={home:4,duas:0,book:1,munajat:2,how:3}[location.hash.slice(1)];show(h??4
  async function requestInstall(message){
   if(installPrompt){
    const prompt=installPrompt;await prompt.prompt();const choice=await prompt.userChoice;installPrompt=null;
-   if(choice.outcome==='accepted')ls.set('mj:install-nudge-dismissed',Date.now());
+   if(choice.outcome==='accepted')ls.set('mj:install-banner-dismissed:v2',Date.now());
    status();
   }else message(ios?'افتح الرابط في Safari، واضغط مشاركة، ثم «إضافة إلى الشاشة الرئيسية».':'من قائمة المتصفح ⋮ اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».');
  }
  function refreshInstallNudge(){
-  const dismissed=Number(ls.get('mj:install-nudge-dismissed',0))||0;
-  const show=mobileScreen.matches&&!isLocal&&offlineReady&&!matchMedia('(display-mode: standalone)').matches&&!navigator.standalone&&Date.now()-dismissed>7*24*60*60*1000;
-  if(!show){if(installNudge)installNudge.hidden=true;return;}
+  const dismissed=Number(ls.get('mj:install-banner-dismissed:v2',0))||0;
+  const show=!isLocal&&offlineReady&&!matchMedia('(display-mode: standalone)').matches&&!navigator.standalone&&Date.now()-dismissed>7*24*60*60*1000;
+  if(!show){if(installNudge)installNudge.hidden=true;document.body.removeAttribute('data-install-banner');return;}
   if(!installNudge){
    installNudge=document.createElement('aside');installNudge.className='app-install-nudge';installNudge.setAttribute('aria-label','تثبيت مجيب على الموبايل');
-   installNudge.innerHTML=`<button class="app-nudge-close" aria-label="إغلاق رسالة التثبيت">×</button><span class="app-nudge-icon">${copyMark('install')}</span><div class="app-nudge-copy"><strong>خلّي مجيب على موبايلك</strong><p>افتحه بسرعة واقرأ دون إنترنت</p><p class="app-nudge-help" role="status" hidden></p></div><button class="app-nudge-install">تثبيت مجيب</button>`;
-   installNudge.querySelector('.app-nudge-close').onclick=()=>{ls.set('mj:install-nudge-dismissed',Date.now());installNudge.hidden=true};
+   installNudge.innerHTML=`<button class="app-nudge-close" aria-label="إغلاق رسالة التثبيت">×</button><span class="app-nudge-icon">${copyMark('install')}</span><div class="app-nudge-copy"><strong>مجيب</strong><p>معاك على جهازك، حتى دون إنترنت</p><p class="app-nudge-help" role="status" hidden></p></div><button class="app-nudge-install">ثبّت مجيب</button>`;
+   installNudge.querySelector('.app-nudge-close').onclick=()=>{ls.set('mj:install-banner-dismissed:v2',Date.now());installNudge.hidden=true;document.body.removeAttribute('data-install-banner')};
    installNudge.querySelector('.app-nudge-install').onclick=()=>requestInstall(text=>{const help=installNudge.querySelector('.app-nudge-help');help.hidden=false;help.textContent=text});
    document.body.append(installNudge);
+   new ResizeObserver(()=>{if(!installNudge.hidden)document.body.style.setProperty('--install-banner-height',Math.ceil(installNudge.getBoundingClientRect().height)+32+'px')}).observe(installNudge);
   }
   installNudge.hidden=false;
+  document.body.setAttribute('data-install-banner','');
  }
  function status(){
   document.querySelectorAll('.app-offline-status').forEach(e=>{
@@ -924,7 +999,7 @@ const h={home:4,duas:0,book:1,munajat:2,how:3}[location.hash.slice(1)];show(h??4
  window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;status()});
  window.refreshMujibStatus=status;
  window.requestMujibInstall=requestInstall;
- window.addEventListener('appinstalled',()=>{installPrompt=null;ls.set('mj:install-nudge-dismissed',Date.now());status()});
+ window.addEventListener('appinstalled',()=>{installPrompt=null;ls.set('mj:install-banner-dismissed:v2',Date.now());status()});
  mobileScreen.addEventListener('change',refreshInstallNudge);
  window.addEventListener('online',status);window.addEventListener('offline',status);
  if(!isLocal&&isSecureContext&&'serviceWorker' in navigator){
